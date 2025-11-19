@@ -18,7 +18,7 @@ public class LoginTest extends BaseTest {
     @Test
     void testExistingUserSuccessfulLogin() {
         LoginFlowFactory
-                .successfulLogin(driver, existingUser, existingUser.getUsername())
+                .successfulLogin(existingUser, existingUser.getUsername())
                 .act();
     }
 
@@ -27,7 +27,7 @@ public class LoginTest extends BaseTest {
         existingUser.
                 setPassword("invalid");
         LoginFlowFactory.
-                unsuccessfulLogin(driver, existingUser, "Wrong email/password combination")
+                unsuccessfulLogin(existingUser, "Wrong email/password combination")
                 .act();
     }
 }
