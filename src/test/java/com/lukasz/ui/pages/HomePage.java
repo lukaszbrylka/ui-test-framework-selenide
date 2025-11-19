@@ -1,33 +1,18 @@
 package com.lukasz.ui.pages;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
+import com.codeborne.selenide.SelenideElement;
 
-public class HomePage extends BasePage {
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$x;
 
+public class HomePage {
 
-    @FindBy(xpath = "//li/a[@href='#/']")
-    private WebElement homeNavBarButton;
-
-    @FindBy(xpath = "//li/a[@href='#/register']")
-    private WebElement signUpNavBarButton;
-
-    @FindBy(xpath = "//li/a[@href='#/login']")
-    private WebElement loginNavBarButton;
-
-    @FindBy(xpath = "//div[@class='home-page']/div[@class='banner']")
-    private WebElement homePageBanner;
-
-    @FindBy(xpath = "//li/div[./img[@class='user-pic']]")
-    private WebElement userAvatar;
-
-
-    public HomePage(WebDriver driver) {
-        super(driver);
-        PageFactory.initElements(driver, this);
-    }
+    private final SelenideElement homeNavBarButton = $x("li/a[@href='#/']");
+    private final SelenideElement signUpNavBarButton = $("//li/a[@href='#/register']");
+    private final SelenideElement loginNavBarButton = $x("//li/a[@href='#/login']");
+    private final SelenideElement homePageBanner = $x("//div[@class='home-page']/div[@class='banner']");
+    private final SelenideElement userAvatar = $x("//li/div[./img[@class='user-pic']]");
 
     public HomePage clickHomeNavBar() {
         homeNavBarButton.click();
@@ -36,16 +21,16 @@ public class HomePage extends BasePage {
 
     public LoginPage goToLoginPage() {
         loginNavBarButton.click();
-        return new LoginPage(driver);
+        return new LoginPage();
     }
 
     public boolean isUserLoggedIn() {
-        waitForVisibility(userAvatar);
+        userAvatar.shouldBe(visible);
         return userAvatar.isDisplayed();
     }
 
     public boolean isUserLoggedOut() {
-        waitForVisibility(homePageBanner);
+        homePageBanner.shouldBe(visible);
         return homePageBanner.isDisplayed();
     }
 

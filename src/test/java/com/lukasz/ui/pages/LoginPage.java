@@ -1,41 +1,27 @@
 package com.lukasz.ui.pages;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
+import com.codeborne.selenide.SelenideElement;
 
-public class LoginPage extends BasePage {
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$x;
 
-    @FindBy(xpath = "//input[@type='email']")
-    private WebElement emailInput;
+public class LoginPage {
 
-    @FindBy(xpath = "//input[@type='password']")
-    private WebElement passwordInput;
-
-    @FindBy(xpath = "//button[@class='btn btn-lg btn-primary pull-xs-right']")
-    private WebElement loginButton;
-
-    @FindBy(xpath = "//h1[@class='text-xs-center']")
-    private WebElement loginHeadline;
-
-    @FindBy(xpath = "//ul[@class='error-messages']/li")
-    private WebElement errorMessageContainer;
-
-    public LoginPage(WebDriver driver) {
-        super(driver);
-        PageFactory.initElements(driver, this);
-    }
+    private final SelenideElement emailInput = $x("//input[@type='email']");
+    private final SelenideElement passwordInput = $x("//input[@type='password']");
+    private final SelenideElement loginButton = $x("//button[@class='btn btn-lg btn-primary pull-xs-right']");
+    private final SelenideElement loginHeadline = $x("//h1[@class='text-xs-center']");
+    private final SelenideElement errorMessageContainer = $x("//ul[@class='error-messages']/li");
 
     public LoginPage enterEmail(String email) {
         emailInput.clear();
-        emailInput.sendKeys(email);
+        emailInput.setValue(email);
         return this;
     }
 
     public LoginPage enterPassword(String password) {
         passwordInput.clear();
-        passwordInput.sendKeys(password);
+        passwordInput.setValue(password);
         return this;
     }
 
@@ -44,12 +30,12 @@ public class LoginPage extends BasePage {
     }
 
     public boolean isLoginPageVisible() {
-        waitForVisibility(loginHeadline);
+        loginHeadline.shouldBe(visible);
         return loginHeadline.isDisplayed();
     }
 
     public String getErrorMessageText() {
-        waitForVisibility(errorMessageContainer);
+        errorMessageContainer.shouldBe(visible);
         return errorMessageContainer.getText();
     }
 }
